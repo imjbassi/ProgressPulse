@@ -1,6 +1,6 @@
-CREATE DATABASE ProgressPulseDB;
+CREATE DATABASE progresspulsedb;
 
-USE ProgressPulseDB;
+USE progresspulsedb;
 
 CREATE TABLE Users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,

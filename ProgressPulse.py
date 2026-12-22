@@ -51,6 +51,7 @@ class ProgressPulseApp:
         self.root.minsize(560, 460)
 
         self.conn = get_connection()
+        self.conn.autocommit = True
         self.cursor = self.conn.cursor()
 
         self.current_user_id = tk.StringVar()
@@ -356,7 +357,10 @@ class DashboardTab(ttk.Frame):
             cursor.execute("SELECT COALESCE(SUM(calories), 0) FROM Nutrition WHERE user_id = %s", (uid,))
             (total_calories,) = cursor.fetchone()
 
-            cursor.execute("SELECT COUNT(*) FROM Goals WHERE user_id = %s", (uid,))
+            cursor.execute("SELECT COUNT(*) FROM Goals WHERE user_id = %s "
+                "AND (target_date IS NULL OR target_date >= CURDATE())",
+                (uid,),
+            )
             (goal_count,) = cursor.fetchone()
 
             self.summary_labels["Total Workouts"].config(text=str(workout_count))
